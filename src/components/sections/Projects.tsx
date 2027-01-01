@@ -1,53 +1,85 @@
 import { motion } from "motion/react";
 import { useState } from "react";
-import { Check, ExternalLink } from "lucide-react";
 import { Button } from "../ui/button";
 import { IconBrandGithub } from "@tabler/icons-react";
+import gameHub from "../../assests/gameHub.png";
+import { ProjectCard, type ProjectType } from "../ProjectCard";
 
-  const filters = ["All Projects", "Full Stack", "Frontend", "AI/ML"];
 
-  const projects = [
-    {
-      title: "TournamentHub",
-      description:
-        "A comprehensive tournament management platform with user registration, bracket generation, and real-time scoring.",
-      image: "",
-      tags: ["Django","HTML","CSS","JavaScript", "Redis"],
-      category: "Full Stack",
-      features: ["User Authentication", "Tournament Registration", "Real-time Updates", "Manage Complete Tournament"],
-    },
-    {
-      title: "WebHub",
-      description:
-        "A comprehensive tournament management platform with user registration, bracket generation, and real-time scoring.",
-      image: "",
-      tags: ["NextJs","Prisma","MySQL"],
-      category: "Full Stack",
-      features: ["User Authentication", "Book Websites", "Get Mentorships", "Manage Complete Tournament"],
-    },
-    {
-      title: "GameHub",
-      description:
-        "A comprehensive tournament management platform with user registration, bracket generation, and real-time scoring.",
-      image: "",
-      tags: ["FastApi","React","MySQL"],
-      category: "Full Stack",
-      features: ["User Authentication", "Tournament Registration", "Real-time Updates", "Manage Complete Tournament"],
-    },
-  ];
+const filters = ["All Projects", "Full Stack", "Frontend", "AI/ML"];
+
+export interface Project {
+  name: string;
+  description: string;
+  url: string;
+  codeUrl: string;
+  techs: string[];
+  keyFeatures: string[];
+  type: ProjectType;
+  image?: string;
+}
+
+const projects: Project[] = [
+  {
+    name: "TournamentHub",
+    description:
+      "A comprehensive tournament management platform with user registration, bracket generation, and real-time scoring.",
+    image: "",
+    techs: ["Microservice", "React", "Django", "Restframework", "Redis"],
+    type: "Full Stack",
+    keyFeatures: [
+      "User Authentication",
+      "Tournament Registration",
+      "Real-time Updates",
+      "Manage Complete Tournament",
+    ],
+    codeUrl: "",
+    url: "",
+  },
+  {
+    name: "WebHub",
+    description:
+      "A comprehensive tournament management platform with user registration, bracket generation, and real-time scoring.",
+    image: "",
+    techs: ["NextJs", "Prisma", "MySQL"],
+    type: "Full Stack",
+    keyFeatures: [
+      "User Authentication",
+      "Book Websites",
+      "Get Mentorships",
+      "Manage Complete Tournament",
+    ],
+    codeUrl: "",
+    url: "",
+  },
+  {
+    name: "GameHub",
+    description:
+      "The ultimate API for worldwide games. 🌍🎮 Access global game data, metadata, and catalogs in seconds—built for developers, creators, and gamers.",
+    image: gameHub,
+    techs: ["FastApi", "React", "MySQL", "Tailwind", "Motion"],
+    type: "Full Stack",
+    keyFeatures: [
+      "User Authentication",
+      "API Keys with dashboard",
+      "Fully Documented",
+    ],
+    codeUrl: "https://github.com/LogeshCoder03/gamehub",
+    url: "",
+  },
+];
 
 export const Projects = () => {
   const [activeFilter, setActiveFilter] = useState("All Projects");
-
-
-
   const filteredProjects =
     activeFilter === "All Projects"
       ? projects
-      : projects.filter((p) => p.category === activeFilter);
-
+      : projects.filter((p) => p.type === activeFilter);
   return (
-    <section className="min-h-screen relative overflow-hidden pt-24 pb-16" id="projects">
+    <section
+      className="min-h-screen relative overflow-hidden pt-24 pb-16"
+      id="projects"
+    >
       <div className="absolute inset-0 bg-background -z-20" />
       {/* <ParticlesBackground /> */}
 
@@ -64,9 +96,9 @@ export const Projects = () => {
               Projects
             </span>
           </h1>
-          <p className="text-xl text-muted-foreground max-w-3xl mx-auto">
-            Here are some of the projects I've worked on, showcasing my skills in full-stack
-            development, AI/ML, and modern web technologies.
+          <p className="text-md leading-relaxed tracking-wide text-muted-foreground max-w-3xl mx-auto">
+            Here are some of the projects I've worked on, showcasing my skills
+            in full-stack development, AI/ML, and modern web technologies.
           </p>
         </motion.div>
 
@@ -81,77 +113,24 @@ export const Projects = () => {
             <Button
               key={filter}
               onClick={() => setActiveFilter(filter)}
-              variant={activeFilter === filter ? "default" : "outline"}
-              className="rounded-full"
+              variant="ghost"
+              className="rounded-full relative z-1 hover:bg-transparent"
             >
               {filter}
+              {activeFilter === filter && (
+                <motion.span
+                  layoutId="tab-span"
+                  className="absolute inset-0 w-full h-full bg-primary/80 rounded-full -z-1"
+                />
+              )}
             </Button>
           ))}
         </motion.div>
 
         {/* Projects Grid */}
-        <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8 max-w-7xl mx-auto ">
+        <div className="grid place-items-center gap-8 p-8 md:grid-cols-2 lg:grid-cols-3">
           {filteredProjects.map((project, index) => (
-            <motion.div
-              key={index}
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ delay: index * 0.1 }}
-              className="bg-card rounded-2xl overflow-hidden border border-border group hover:border-primary transition-all duration-300"
-            >
-              {/* Project Image */}
-              <div className="relative h-48 overflow-hidden">
-                <img
-                  src={project.image}
-                  alt={project.title}
-                  className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-300"
-                />
-                <div className="absolute inset-0 bg-linear-to-t from-card to-transparent" />
-              </div>
-
-              {/* Project Info */}
-              <div className="p-6">
-                <h3 className="text-xl font-bold mb-2">{project.title}</h3>
-                <p className="text-muted-foreground mb-4 line-clamp-2">{project.description}</p>
-
-                {/* Tags */}
-                <div className="flex flex-wrap gap-2 mb-4">
-                  {project.tags.map((tag, i) => (
-                    <span
-                      key={i}
-                      className="px-3 py-1 bg-primary/10 text-primary rounded-full text-sm"
-                    >
-                      {tag}
-                    </span>
-                  ))}
-                </div>
-
-                {/* Features */}
-                <div className="space-y-2 mb-4">
-                  <p className="font-semibold text-sm">Key Features:</p>
-                  <div className="grid grid-cols-2 gap-2">
-                    {project.features.slice(0, 4).map((feature, i) => (
-                      <div key={i} className="flex items-start gap-2">
-                        <Check className="w-4 h-4 text-portfolio-green mt-0.5 shrink-0" />
-                        <span className="text-sm text-muted-foreground">{feature}</span>
-                      </div>
-                    ))}
-                  </div>
-                </div>
-
-                {/* Buttons */}
-                <div className="flex gap-2">
-                  <Button size="sm" variant="outline" className="flex-1">
-                    <ExternalLink className="w-4 h-4 mr-2" />
-                    Demo
-                  </Button>
-                  <Button size="sm" variant="outline" className="flex-1">
-                    <IconBrandGithub className="w-4 h-4 mr-2" />
-                    Code
-                  </Button>
-                </div>
-              </div>
-            </motion.div>
+            <ProjectCard project={project} key={index} />
           ))}
         </div>
 
@@ -162,13 +141,20 @@ export const Projects = () => {
           transition={{ delay: 0.5 }}
           className="text-center mt-16"
         >
-          <h3 className="text-2xl font-bold mb-4">Want to see more projects?</h3>
+          <h3 className="text-2xl font-bold mb-4">
+            Want to see more projects?
+          </h3>
           <p className="text-muted-foreground mb-6">
-            Check out my GitHub profile for more projects and contributions to open source.
+            Check out my GitHub profile for more projects and contributions to
+            open source.
           </p>
-          <Button size="lg" className="rounded-full" onClick={()=>
-            window.location.href='https://github.com/LogeshCoder03'
-          }>
+          <Button
+            size="lg"
+            className="rounded-full"
+            onClick={() =>
+              (window.location.href = "https://github.com/LogeshCoder03")
+            }
+          >
             <IconBrandGithub className="w-5 h-5 mr-2" />
             View GitHub Profile
           </Button>

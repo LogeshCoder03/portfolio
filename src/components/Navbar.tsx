@@ -1,6 +1,5 @@
 import { Code2, Home, User, Code, Briefcase, Mail } from "lucide-react";
 import { motion } from "motion/react";
-import { Button } from "../components/ui/button";
 
 export const Navbar = ({
   active,
@@ -16,20 +15,31 @@ export const Navbar = ({
     { name: "Projects", icon: Briefcase },
     { name: "Contact", icon: Mail },
   ];
-
+  
   return (
     <motion.nav
       initial={{ y: -100 }}
       animate={{ y: 0 }}
+      style={{backdropFilter:`blur(25px)`}}
       className="fixed top-0 left-0 right-0 z-50 px-6 py-4"
       id="Home"
     >
       <div className="max-w-7xl mx-auto flex items-center justify-between">
         {/* Logo */}
         <div className="flex items-center gap-2 group">
-          <div className="bg-gradient-blue p-2 rounded-lg">
-            <Code2 className="w-6 h-6 text-white" />
-          </div>
+              <motion.div
+                className="p-2 rounded-xl bg-linear-to-br from-purple-500 to-blue-500 text-white"
+                animate={{
+                  rotate: [0, 10, -10, 0],
+                }}
+                transition={{
+                  duration: 4,
+                  repeat: Infinity,
+                  ease: 'easeInOut',
+                }}
+              >
+                <Code2 className="w-6 h-6" />
+              </motion.div>
           <span className="text-xl font-bold bg-linear-to-r from-portfolio-blue to-portfolio-purple bg-clip-text text-transparent">
             M.Logeshwaran
           </span>
@@ -43,13 +53,13 @@ export const Navbar = ({
               <div 
               key={idx}
               className="flex flex-col">
-                <a
-                  className="flex items-center gap-2 rounded-full px-1 text-primary font-medium cursor-pointer"
+                <span
+                  className="flex items-center gap-2 rounded-full px-1 hover:text-foreground transition-colors duration-500 text-sm text-muted-foreground font-medium cursor-pointer"
                   onClick={() => onChangeSection(item.name.toLocaleLowerCase())}
                 >
-                  <Icon className="w-4 h-4" />
+                  <Icon className="size-4 mt-0.5" />
                   {item.name}
-                </a>
+                </span>
                 {
                     active==item.name.toLocaleLowerCase()&&<motion.div 
                     layoutId="underline" 

@@ -5,12 +5,12 @@ import { About } from "./components/sections/About";
 import { Contact } from "./components/sections/Contact";
 import { Skills } from "./components/sections/Skills";
 import { Projects } from "./components/sections/Projects";
+import Footer from "./components/Footer";
 
 const sections = ["home", "about", "skills", "projects", "contact"];
 
 const App = () => {
   const [activeSection, setActiveSection] = useState("home");
-
   const handleScroll = (id: string) => {
     document.getElementById(id)?.scrollIntoView({
       behavior: "smooth",
@@ -50,9 +50,10 @@ const App = () => {
       <main>
         <Home />
         <About />
-        <Skills/>
-        <Projects/>
-        <Contact/>
+        <Skills />
+        <Projects />
+        <Contact />
+        <Footer/>
       </main>
     </div>
   );

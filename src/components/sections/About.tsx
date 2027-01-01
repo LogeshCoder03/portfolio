@@ -1,6 +1,5 @@
 import { motion } from "motion/react";
 import { User, Clock, GraduationCap, Server, Layers } from "lucide-react";
-import { ParticlesBackground } from "../ParticlesBackground";
 
 const personalInfo = [
   { label: "Name:", value: "M.Logeshwaran" },
@@ -54,7 +53,7 @@ export const About = () => {
         {/* Title */}
         <motion.div
           initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
+          whileInView={{ opacity: 1, y: 0 }}
           className="text-center mb-16"
         >
           <h1 className="text-5xl md:text-6xl font-bold mb-4">
@@ -63,19 +62,28 @@ export const About = () => {
               Me
             </span>
           </h1>
-          <p className="text-xl text-muted-foreground max-w-3xl mx-auto">
+          <motion.p
+            initial={{ opacity: 0, scale: 0.98, filter: "blur(3px)" }}
+            whileInView={{ opacity: 1, scale: 1, filter: "blur(0px)" }}
+            transition={{
+              duration: 0.4,
+            }}
+            className="text-md leading-relaxed tracking-wide text-muted-foreground max-w-3xl mx-auto"
+          >
             I'm a passionate developer who loves building modern web
             applications that solve real problems. With expertise in both
             frontend and backend technologies, I create seamless digital
             experiences that users love and businesses rely on.
-          </p>
+          </motion.p>
         </motion.div>
 
-        <div className="grid lg:grid-cols-2 gap-8 max-w-6xl mx-auto">
+        <div
+          className="grid lg:grid-cols-2 gap-8 max-w-6xl mx-auto"
+        >
           {/* Personal Info Card */}
           <motion.div
-            initial={{ opacity: 0, x: -50 }}
-            animate={{ opacity: 1, x: 0 }}
+            initial={{ opacity: 0, y: -50,filter:"blur(2px)" }}
+            whileInView={{ opacity: 1, y: 0,filter:"blur(0)" }}
             transition={{ delay: 0.2 }}
             className="bg-card rounded-2xl p-8 border border-border"
           >
@@ -121,21 +129,17 @@ export const About = () => {
                   <motion.div
                     key={index}
                     initial={{ opacity: 0, y: 20 }}
-                    animate={{ opacity: 1, y: 0 }}
-                    transition={{ delay: 0.4 + index * 0.1 }}
+                    whileInView={{ opacity: 1, y: 0 }}
+                    transition={{ delay: 0.2 + index * 0.1 }}
                     className="flex gap-4"
                   >
                     <div className="flex flex-col items-center">
                       <div
-                        className={`${item.color} w-12 h-12 rounded-full flex items-center justify-center`}
+                        className={`${item.color} size-12 rounded-full flex items-center justify-center mt-1.5`}
                       >
-                        <Icon className="w-6 h-6 text-white" />
+                        <Icon className="text-white" size={22} />
                       </div>
-                      {index < journey.length - 1 && (
-                        <div className="w-0.5 h-full bg-border my-2" />
-                      )}
                     </div>
-
                     <div className="flex-1 pb-8">
                       <div className="flex items-center justify-between mb-2">
                         <h3 className="text-xl font-bold">{item.title}</h3>
