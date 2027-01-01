@@ -15,8 +15,7 @@ export const ParticlesBackground = () => {
   const particlesInit = async (engine: Engine) => {
     await loadSlim(engine);
   };
-  const particlesLoaded = useCallback(async (container: Container|undefined) => {
-    console.log("Particles container loaded", container);
+  const particlesLoaded = useCallback(async (_: Container|undefined) => {
   }, []);
 
   const options: ISourceOptions = useMemo(

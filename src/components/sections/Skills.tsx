@@ -66,11 +66,6 @@ const skillCategories = [
         level: 80,
         icon: "devicons devicons-llamaindex-icon",
       },
-      {
-        name: "Haystack",
-        level: 80,
-        icon: "devicon-reactnative-original colored",
-      },
     ],
   },
   {
