@@ -3,6 +3,7 @@ import { useState } from "react";
 import { Button } from "../ui/button";
 import { IconBrandGithub } from "@tabler/icons-react";
 import gameHub from "../../assests/gameHub.png";
+import webHub from "../../assests/webHub.png";
 import { ProjectCard, type ProjectType } from "../ProjectCard";
 
 
@@ -21,35 +22,19 @@ export interface Project {
 
 const projects: Project[] = [
   {
-    name: "TournamentHub",
-    description:
-      "A comprehensive tournament management platform with user registration, bracket generation, and real-time scoring.",
-    image: "",
-    techs: ["Microservice", "React", "Django", "Restframework", "Redis"],
-    type: "Full Stack",
-    keyFeatures: [
-      "User Authentication",
-      "Tournament Registration",
-      "Real-time Updates",
-      "Manage Complete Tournament",
-    ],
-    codeUrl: "",
-    url: "",
-  },
-  {
     name: "WebHub",
     description:
-      "A comprehensive tournament management platform with user registration, bracket generation, and real-time scoring.",
-    image: "",
-    techs: ["NextJs", "Prisma", "MySQL"],
+      "We bridge the gap between learning to code and building real-world software. Get personalized 1-on-1 mentorship, code reviews and step-by-step guidance to develop",
+    image: webHub,
+    techs: ["NextJS", "Prisma ORM", "Motion","MySQL","NextAuth","Tailwind"],
     type: "Full Stack",
     keyFeatures: [
       "User Authentication",
       "Book Websites",
       "Get Mentorships",
-      "Manage Complete Tournament",
+      "AI Applications",
     ],
-    codeUrl: "",
+    codeUrl: "https://github.com/LogeshCoder03/webhub.git",
     url: "",
   },
   {
